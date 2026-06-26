@@ -20,38 +20,50 @@ const Navbar = () => {
       transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] as any }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled 
-          ? 'bg-furniture-bg/80 backdrop-blur-md py-4 border-b border-furniture-text/5' 
-          : 'bg-transparent py-8'
+          ? 'bg-[#F5F0E8]/90 backdrop-blur-md py-6 border-b border-black/5' 
+          : 'bg-transparent py-8 md:py-12'
       }`}
     >
-      <div className="container mx-auto px-6 md:px-12 flex justify-between items-center">
-        <a href="#" className="font-display font-semibold text-2xl md:text-3xl tracking-wide text-furniture-text">
-          Walnut & Form
-        </a>
+      <div className="max-w-[1280px] mx-auto px-4 md:px-8 grid grid-cols-2 md:grid-cols-3 items-center">
+        {/* Left: Logo */}
+        <div className="flex items-center">
+          <a href="#" className="font-display font-medium text-[20px] text-[#1A1A1A]">
+            Walnut & Form
+          </a>
+        </div>
 
-        <div className="hidden md:flex items-center gap-12">
+        {/* Middle: Links */}
+        <div className="hidden md:flex items-center justify-center gap-10">
           {['Collections', 'Craft', 'Materials', 'Atelier'].map((item) => (
             <a 
               key={item} 
               href={`#${item.toLowerCase()}`}
-              className="text-sm tracking-widest uppercase font-medium text-furniture-text/70 hover:text-furniture-text transition-colors relative group"
+              className="font-sans text-[13px] uppercase tracking-[0.08em] text-[#2D2A26] relative group flex flex-col items-center"
             >
               {item}
-              <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-furniture-ochre transition-all duration-300 group-hover:w-full"></span>
+              <span className="absolute -bottom-3 w-[4px] h-[4px] rounded-full bg-[#B45309] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
             </a>
           ))}
         </div>
 
-        <button 
-          className="md:hidden text-furniture-text p-2 z-50 relative"
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
-          <div className="w-6 h-4 relative flex flex-col justify-between">
-            <span className={`block h-[1px] w-full bg-current transition-transform duration-300 ${menuOpen ? 'translate-y-[7.5px] rotate-45' : ''}`}></span>
-            <span className={`block h-[1px] w-full bg-current transition-opacity duration-300 ${menuOpen ? 'opacity-0' : ''}`}></span>
-            <span className={`block h-[1px] w-full bg-current transition-transform duration-300 ${menuOpen ? '-translate-y-[7.5px] -rotate-45' : ''}`}></span>
-          </div>
-        </button>
+        {/* Right: Atelier Access & Mobile Menu */}
+        <div className="flex items-center justify-end gap-6">
+          <a href="#access" className="hidden md:inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#2D2A26] group">
+            Atelier Access
+            <span className="transform transition-transform duration-300 group-hover:translate-x-1">→</span>
+          </a>
+          
+          <button 
+            className="md:hidden text-[#1A1A1A] p-2 z-50 relative"
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            <div className="w-6 h-4 relative flex flex-col justify-between">
+              <span className={`block h-[1px] w-full bg-current transition-transform duration-300 ${menuOpen ? 'translate-y-[7.5px] rotate-45' : ''}`}></span>
+              <span className={`block h-[1px] w-full bg-current transition-opacity duration-300 ${menuOpen ? 'opacity-0' : ''}`}></span>
+              <span className={`block h-[1px] w-full bg-current transition-transform duration-300 ${menuOpen ? '-translate-y-[7.5px] -rotate-45' : ''}`}></span>
+            </div>
+          </button>
+        </div>
 
         {/* Mobile Menu Overlay */}
         <AnimatePresence>
@@ -60,14 +72,14 @@ const Navbar = () => {
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
-              className="fixed inset-0 bg-furniture-bg z-40 flex flex-col items-center justify-center gap-8"
+              className="fixed inset-0 bg-[#F5F0E8] z-40 flex flex-col items-center justify-center gap-8"
             >
-              {['Collections', 'Craft', 'Materials', 'Atelier'].map((item) => (
+              {['Collections', 'Craft', 'Materials', 'Atelier', 'Atelier Access'].map((item) => (
                 <a 
                   key={item} 
-                  href={`#${item.toLowerCase()}`}
+                  href={`#${item.toLowerCase().replace(' ', '-')}`}
                   onClick={() => setMenuOpen(false)}
-                  className="font-display text-4xl text-furniture-text hover:text-furniture-ochre transition-colors"
+                  className="font-display text-4xl text-[#1A1A1A] hover:text-[#B45309] transition-colors"
                 >
                   {item}
                 </a>

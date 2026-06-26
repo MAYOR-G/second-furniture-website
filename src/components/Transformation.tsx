@@ -5,14 +5,14 @@ const Transformation = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start end", "end start"]
+    offset: ["start start", "end end"]
   });
 
-  const clipPath = useTransform(scrollYProgress, [0.2, 0.8], ["inset(100% 0 0 0)", "inset(0% 0 0 0)"]);
-  const y = useTransform(scrollYProgress, [0, 1], ["20%", "-20%"]);
+  const clipPath = useTransform(scrollYProgress, [0, 0.5], ["inset(100% 0 0 0)", "inset(0% 0 0 0)"]);
+  const y = useTransform(scrollYProgress, [0, 1], ["10%", "-10%"]);
 
   return (
-    <section id="atelier" ref={containerRef} className="relative h-[150vh] bg-furniture-bg">
+    <section id="atelier" ref={containerRef} className="relative h-[250vh] bg-furniture-bg">
       <div className="sticky top-0 h-screen flex flex-col items-center justify-center overflow-hidden">
         
         {/* Background Text */}

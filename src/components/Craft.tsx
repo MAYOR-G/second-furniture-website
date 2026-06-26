@@ -35,7 +35,7 @@ const Craft = () => {
   });
 
   return (
-    <section id="craft" ref={containerRef} className="relative bg-furniture-bg pb-32">
+    <section id="craft" ref={containerRef} className="relative bg-[#FFFFFF] pb-32">
       <div className="container mx-auto px-6 md:px-12">
         <div className="flex flex-col md:flex-row gap-16 lg:gap-32">
           

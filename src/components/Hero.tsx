@@ -20,48 +20,74 @@ const Hero = () => {
   };
 
   return (
-    <section ref={containerRef} className="relative min-h-[100dvh] flex flex-col md:flex-row overflow-hidden bg-furniture-bg pt-24 md:pt-0">
+    <section ref={containerRef} className="relative min-h-[100dvh] flex flex-col md:flex-row overflow-hidden bg-[#F5F0E8] pt-[80px] md:pt-0">
       
       {/* Left Content - 40% */}
-      <div className="w-full md:w-[40%] flex flex-col justify-center px-8 md:px-16 lg:px-24 z-10 py-12 md:py-0">
+      <div className="w-full md:w-[40%] flex flex-col justify-center px-6 md:px-12 lg:px-16 xl:px-20 z-10 pt-[80px] md:pt-[100px] pb-12 md:pb-0">
         <motion.div 
           variants={textVariants}
           initial="hidden"
           animate="visible"
+          className="flex flex-col w-full mx-auto md:mx-0"
         >
-          <motion.div variants={textVariants} className="mb-8">
-            <span className="text-xs uppercase tracking-[0.3em] text-furniture-text/50 font-medium">Atelier Edition 04</span>
+          {/* Label */}
+          <motion.div variants={textVariants} className="flex items-center gap-4 mb-[24px]">
+            <span className="font-mono text-[11px] md:text-[13px] uppercase tracking-[0.15em] text-[#8C857B]">
+              Atelier Edition 04
+            </span>
+            <div className="h-[1px] w-[40px] bg-[#8C857B]/40"></div>
           </motion.div>
           
+          {/* Headline */}
           <motion.h1 
             variants={textVariants}
-            className="font-display text-6xl md:text-7xl lg:text-8xl xl:text-9xl leading-[0.9] text-furniture-text mb-8"
+            className="font-display text-[#1A1A1A] leading-[1.0] mb-[32px] flex flex-col"
           >
-            Timber.<br />
-            <span className="italic text-furniture-text/80">Sculpted</span><br />
-            for Living.
+            <span className="font-bold text-[64px] md:text-[76px] lg:text-[90px] xl:text-[100px] whitespace-nowrap">Timber.</span>
+            <span className="font-light italic text-[64px] md:text-[76px] lg:text-[90px] xl:text-[100px] whitespace-nowrap">Sculpted for</span>
+            <span className="font-bold text-[64px] md:text-[76px] lg:text-[90px] xl:text-[100px] relative inline-block self-start whitespace-nowrap">
+              Living.
+              {/* Animated underline */}
+              <motion.span 
+                initial={{ width: 0 }}
+                animate={{ width: "100%" }}
+                transition={{ duration: 1.5, delay: 1.2, ease: "easeOut" }}
+                className="absolute -bottom-2 left-0 h-[2px] md:h-[4px] bg-[#B45309] max-w-[80px] md:max-w-[120px]"
+              />
+            </span>
           </motion.h1>
           
+          {/* Body */}
           <motion.p 
             variants={textVariants}
-            className="text-furniture-text/70 text-lg md:text-xl font-light leading-relaxed max-w-[35ch] mb-12"
+            className="font-sans text-[15px] md:text-[18px] lg:text-[20px] leading-[1.7] text-[#3D3D3D] max-w-[32ch] lg:max-w-[40ch] mb-[32px]"
           >
-            Monumental forms carved from American Black Walnut. Designed for architectural spaces.
+            Monumental forms in American Black Walnut. Designed for architectural spaces that demand permanence.
           </motion.p>
           
+          {/* CTA */}
           <motion.div variants={textVariants}>
-            <a href="#collections" className="inline-flex items-center gap-4 text-sm uppercase tracking-widest font-medium group">
-              Explore Collection
-              <span className="w-12 h-[1px] bg-furniture-text group-hover:w-20 transition-all duration-500 ease-out"></span>
+            <a href="#collections" className="inline-flex flex-col items-start group">
+              <div className="flex items-center gap-2 font-sans text-[13px] md:text-[15px] uppercase tracking-[0.1em] text-[#1A1A1A]">
+                Explore Collection
+                <span className="transform transition-transform duration-300 group-hover:translate-x-1">→</span>
+              </div>
+              <div className="h-[1px] w-0 bg-[#B45309] transition-all duration-500 ease-out group-hover:w-full mt-1"></div>
             </a>
           </motion.div>
         </motion.div>
       </div>
 
       {/* Right Image - 60% */}
-      <div className="w-full md:w-[60%] h-[60vh] md:h-[100dvh] relative overflow-hidden">
+      <div className="w-full md:w-[60%] h-[60vh] md:h-[100dvh] relative overflow-hidden bg-[#F5F0E8]">
+        {/* Fade gradient from left */}
+        <div className="absolute inset-y-0 left-0 w-[60px] bg-gradient-to-r from-[#F5F0E8] to-transparent z-10 hidden md:block"></div>
+        
         <motion.div style={{ y }} className="absolute inset-0 w-full h-[120%] -top-[10%]">
-          <img 
+          <motion.img 
+            initial={{ scale: 1.0 }}
+            animate={{ scale: 1.03 }}
+            transition={{ duration: 15, repeat: Infinity, repeatType: "reverse", ease: "linear" }}
             src="https://images.unsplash.com/photo-1604578762246-41134e37f9cc?auto=format&fit=crop&q=80&w=2000" 
             alt="Monumental walnut dining table in concrete space" 
             className="w-full h-full object-cover object-center filter contrast-110 sepia-[.1]"
